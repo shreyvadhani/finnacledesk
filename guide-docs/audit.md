@@ -99,3 +99,8 @@ Follow the classroom G.U.I.D.E. workflow in `.kiro/steering/`. Before you write 
 **Student said:** "Please make sure guide-docs/guide-state.md and audit.md are up to date. Then run git add -A and check the staged files for keys with this one command, which prints file names only: git grep --cached -lE "AIza[0-9A-Za-z_-]{30}|lsv2_[a-z]{2}_". Never open or search .env. If the command lists no files, show me the staged files, then commit with the message "Module 1: the Gemini call"."
 **Done:** Implemented call_gemini() with retry logic and token extraction. All tests pass: pytest (6 passed, 1 skipped), ask.py shows real tokens (39 input, 24 output, 63 total), check.py (7/7 passed).
 **Decision:** Code complete and tested. Moving to Finish stage - preparing for commit.
+
+## Finish, 2026-12-12T15:08:46Z
+**Student said:** (commit approved)
+**Done:** Staged 7 files, verified no API keys present, committed with message "Module 1: the Gemini call" (commit cf37ebf).
+**Decision:** Module 1 complete. The call_gemini() function successfully connects to Gemini with retry logic, returns real token counts, and handles errors gracefully.
