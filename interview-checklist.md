@@ -35,11 +35,11 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
-1.
+1. Module 1: In this module we implemented the callGemini() function. In this we have creted the chatpage and the requests are handled using the gemini API key. We have created the functional requirements and in that we use the approach of exponential backoff to handle retries. There is chatbot a server. 
 2.
 3.
-4.
-5.
+4. Module 1: We use the approach of exponential backoff and after every retry three times with the growing wait and then the appology. The wifi check is also passed if any issue in the network.
+5. Module 1: We use the madeup data or the dummy data and the .env file that contains the api keys
 6.
-7.
-8.
+7. Module 1: It depends on the question asked by the person and the response given by the chatbot and the time taken to generate it. The response were quick initially if small questions asked.
+8. Module 1: Built a chatbot used git and gemini api keys. 
