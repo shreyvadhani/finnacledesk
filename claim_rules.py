@@ -29,4 +29,95 @@ def decide_claim(claim: dict, rules: dict, earlier_claims: list[dict], today: da
       limit known for the grade): anything not clearly fine goes to a person, never to approval.
     Each check is {"rule_id": ..., "name": ..., "checked": "<what was compared>", "passed": True/False}.
     """
-    raise NotImplementedError("Module 4: fill in decide_claim()")
+    from datetime import datetime
+    
+    # Step 1: Parse the expense_date string to a date object
+    expense_date = datetime.strptime(claim["expense_date"], "%Y-%m-%d").date()
+    
+    # Step 2: Build a set of (normalized_vendor, date) pairs from earlier_claims for duplicate detection
+    def normalize_vendor(vendor: str) -> str:
+        """Normalize vendor name: lowercase, collapse multiple spaces to one."""
+        return " ".join(vendor.split()).lower()
+    
+    earlier_set = {
+        (normalize_vendor(c["vendor"]), c["expense_date"])
+        for c in earlier_claims
+    }
+    
+    # Step 3: Check FIN-001 (meal limit)
+    grade = claim["grade"]
+    amount = claim["amount"]
+    meal_limits = rules["meal_limit"]
+    
+    if grade and grade in meal_limits:
+        limit = meal_limits[grade]
+        fin001_passed = amount <= limit
+        fin001_checked = f"Amount ₹{amount:,.0f} against grade {grade} limit ₹{limit:,.0f}"
+    else:
+        fin001_passed = False
+        fin001_checked = f"Grade '{grade}': no limit known" if grade else "No grade provided"
+    
+    fin001 = {
+        "rule_id": "FIN-001",
+        "name": "Meal expense within grade limit",
+        "checked": fin001_checked,
+        "passed": fin001_passed
+    }
+    
+    # Step 4: Check FIN-003 (deadline)
+    max_age_days = rules["max_age_days"]
+    age_days = (today - expense_date).days
+    
+    if age_days < 0:
+        # Future date
+        fin003_passed = False
+        fin003_checked = f"Expense date {claim['expense_date']} is {-age_days} days in the future"
+    elif age_days <= max_age_days:
+        fin003_passed = True
+        fin003_checked = f"Expense date {claim['expense_date']} is {age_days} days old (within {max_age_days}-day limit)"
+    else:
+        fin003_passed = False
+        fin003_checked = f"Expense date {claim['expense_date']} is {age_days} days old (exceeds {max_age_days}-day limit)"
+    
+    fin003 = {
+        "rule_id": "FIN-003",
+        "name": "Expense within 30-day deadline",
+        "checked": fin003_checked,
+        "passed": fin003_passed
+    }
+    
+    # Step 5: Check FIN-008 (duplicate)
+    normalized_vendor = normalize_vendor(claim["vendor"])
+    is_duplicate = (normalized_vendor, claim["expense_date"]) in earlier_set
+    
+    fin008 = {
+        "rule_id": "FIN-008",
+        "name": "No duplicate claim",
+        "checked": f"Vendor '{claim['vendor']}' on {claim['expense_date']}: {'duplicate found' if is_duplicate else 'no duplicate'}",
+        "passed": not is_duplicate
+    }
+    
+    # Step 6: Decide the outcome based on which checks passed
+    checks = [fin001, fin003, fin008]
+    
+    # Priority: FIN-008 (duplicate) > FIN-003 (deadline) > FIN-001 (meal limit)
+    if not fin008["passed"]:
+        decision = "refused"
+        decided_by = "FIN-008"
+    elif not fin003["passed"]:
+        decision = "refused"
+        decided_by = "FIN-003"
+    elif not fin001["passed"]:
+        decision = "manager_review"
+        decided_by = ""
+    else:
+        # All three checks passed
+        decision = "approved"
+        decided_by = "AUTO-001"
+    
+    # Step 7: Return the result
+    return {
+        "decision": decision,
+        "decided_by": decided_by,
+        "checks": checks
+    }
