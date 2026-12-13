@@ -46,12 +46,16 @@ Module 3b:The system includes a chat interface, back-end, handle method and vari
 
 Module 3b:An agent is unable to look up another staff member’s data. I have created a check which automatically denies these requests – prior to making any AI calls. To avoid infinite loops I also restricted the number of times an AI can be called to 4 times.
 
+Module 4: Rather than making decisions on claims (to accept or reject), the AI uses a function – decide_claim() (within claim_rules.py) to assess claims against 3 rules (FIN-001 – meal allowance (dependent upon staff grade); FIN-003 – within 30 days; and FIN-008 – not a duplicate claim). Both duplicate and late claims are automatically rejected. Only when all three rules have been satisfied is a claim accepted (AUTO-001). Where there is any doubt (for example – whether a claim exceeds the meal allowance and/or whether a staff grade has no defined meal allowance limit), then the claim is passed to a manager for further assessment.
+
 4. Module 1: We use the approach of exponential backoff and after every retry three times with the growing wait and then the appology. The wifi check is also passed if any issue in the network.
 5. Module 1: We use the madeup data or the dummy data and the .env file that contains the api keys
 
 Module 3a: The mcp server only uses the made up data currently and the fixed .env file. The mcp server gives 0 claimns for some random data.
 
 6. Module 2: We used the vector database in this. The input vector is compared with stored vectors in the chroma database and their cosine distance is found to augment and generate the most valid output.
+
+ Module 4: Rules and restrictions are held within data/rule_card.csv. Therefore, changes e.g., to the maximum limit of ₹2,500 for grade 3 can be made without needing to update any code. To check for duplicate claims I build a list containing all previous vendor-date entries for an employee. Vendor names are made all lower case (to allow for entries such as ‘Cafe Aroma’ and ‘CAFE AROMA’ to be recognised as equivalent) and additional spaces are removed. Date comparisons are made accurately – allowing for a 30 day old claim to pass whilst rejecting one which is 31 days old.
 
 Module 3b:I implemented a LangGraph (including model and tools) to manage an agents process. Furthermore, I used pattern recognition to recognise other staffs’ employee numbers (before making any AI calls) to avoid allowing un-privileged people to gain access.
 
@@ -64,4 +68,6 @@ Module 3b:I implemented a LangGraph (including model and tools) to manage an age
     Module 3a: In this we created this using the mcp server.
 
     Module 3b:In module 3b I created both a guard and AI agent (using Kiro and LangGraph). I then validated my system to confirm that tool calls were successfully made, unauthorized requests were blocked and the agent halted following 4 AI calls.
+
+    Module 4:I created the decide_claim() function (within claim_rules.py). This assesses 3 rules to determine if a claim should be accepted, declined and/or referred to a manager. It also logs which rules were assessed and if they were successful. The claim_decision.py file was supplied – this imports both the rules and details of any past claims made by an employee. These are then passed to my function.
 
