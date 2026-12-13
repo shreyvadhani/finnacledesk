@@ -39,18 +39,29 @@ For each question, write two or three sentences in your own words, with one real
 
 Module 3a: We used a mcp server architecture. Mcp server is used the application to connect to other data resources or services. 
 
+Module 3b:The system includes a chat interface, back-end, handle method and various MCPs. An AI is also created (using LangGraph). This AI controls when tools are called (and when replies are made) to maintain a well organised system.
+
 2. Module 2: We have used the rule id quoted from the search. We have a used rag in this. The rag uses the cosine rule to augment and that is given to the gemini key to generate the output.
 3. Module 3a: The path of the agent is fixed and not loopable. The claim tool with no employee id is denied by the mcp server has a 4 call limit.
+
+Module 3b:An agent is unable to look up another staff member’s data. I have created a check which automatically denies these requests – prior to making any AI calls. To avoid infinite loops I also restricted the number of times an AI can be called to 4 times.
+
 4. Module 1: We use the approach of exponential backoff and after every retry three times with the growing wait and then the appology. The wifi check is also passed if any issue in the network.
 5. Module 1: We use the madeup data or the dummy data and the .env file that contains the api keys
 
 Module 3a: The mcp server only uses the made up data currently and the fixed .env file. The mcp server gives 0 claimns for some random data.
 
 6. Module 2: We used the vector database in this. The input vector is compared with stored vectors in the chroma database and their cosine distance is found to augment and generate the most valid output.
+
+Module 3b:I implemented a LangGraph (including model and tools) to manage an agents process. Furthermore, I used pattern recognition to recognise other staffs’ employee numbers (before making any AI calls) to avoid allowing un-privileged people to gain access.
+
 7. Module 1: It depends on the question asked by the person and the response given by the chatbot and the time taken to generate it. The response were quick initially if small questions asked.
+
 8. Module 1: Built a chatbot used git and gemini api keys. 
 
     Module 2: In this module we implemented RAG and cosine similarity using chroma database.
 
-    Module 3a: In this we created this using the mcp serevr
+    Module 3a: In this we created this using the mcp server.
+
+    Module 3b:In module 3b I created both a guard and AI agent (using Kiro and LangGraph). I then validated my system to confirm that tool calls were successfully made, unauthorized requests were blocked and the agent halted following 4 AI calls.
 
