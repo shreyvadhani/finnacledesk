@@ -76,5 +76,5 @@ Module 5: Claims follow a process – firstly awaiting management review (manage
 
     Module 4:I created the decide_claim() function (within claim_rules.py). This assesses 3 rules to determine if a claim should be accepted, declined and/or referred to a manager. It also logs which rules were assessed and if they were successful. The claim_decision.py file was supplied – this imports both the rules and details of any past claims made by an employee. These are then passed to my function.
 
-    Module 5: I wrote 4 functions (in links.py) – sign() and make_token() generate secure links. check_token() then verifies if a link is still valid (or has expired). record_decision() ensures only the initial decision is recorded. Approvals.py was given to me. This manages the security code, and records when links expire. It also provides access to the various approval screens.
+    Module 5: I built four functions in links.py. sign() and make_token() create secure links. check_token() checks whether a link is valid or expired. record_decision() makes sure only the first decision is saved. The approvals.py file was already provided. It handles the secret key, stores link expiry times and displays the approval pages.
 
