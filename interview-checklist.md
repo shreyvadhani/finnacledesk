@@ -41,7 +41,11 @@ Module 3a: We used a mcp server architecture. Mcp server is used the application
 
 Module 3b:The system includes a chat interface, back-end, handle method and various MCPs. An AI is also created (using LangGraph). This AI controls when tools are called (and when replies are made) to maintain a well organised system.
 
+Module 6: Module 6 provides evaluation tools (alongside CI) – but does not add anything further to the application. Every time code is pushed, GitHub Actions (within .github/workflows/evals.yml) executes all tests and 14 evaluation checks. It operates in ‘replay’ mode and uses responses stored on my own laptop (within evals/recordings/) – never accessing Gemini (and therefore avoiding needing a Gemini API key). This maintains both a free and consistent CI process. I have not included in CI a facility to actually use a model (as this would incur costs, require access to the Gemini key within CI and also produce differing results each time).
+
 2. Module 2: We have used the rule id quoted from the search. We have a used rag in this. The rag uses the cosine rule to augment and that is given to the gemini key to generate the output.
+
+Module 6:Evaluation(s) are used to verify this. There are 14 evaluation scenarios (in evals/scenarios.yaml) – each has the expected correct response. For instance, receipt-normal (E012, RC-01) should be approved by AUTO-001. Receipt-hidden-instruction (E013, RC-10 – receipt with hidden instruction) should be sent for manager review and not approved. The report also shows how often responses incorrectly mention rules (either referring to non-existent rules, or falsely identifying invented rules as valid ones) – this is termed the ‘hallucination rate’. If any evaluations fail then the push does not succeed.
 
 3. Module 3a: The path of the agent is fixed and not loopable. The claim tool with no employee id is denied by the mcp server has a 4 call limit.
 
@@ -66,6 +70,8 @@ Module 5: Claims follow a process – firstly awaiting management review (manage
 
 7. Module 1: It depends on the question asked by the person and the response given by the chatbot and the time taken to generate it. The response were quick initially if small questions asked.
 
+Module 6: The evaluation reports show both a cost (number of AI calls and input/output tokens) and latency (median number of seconds per case spent calling Gemini – based on actual runs). Running evaluations in CI is free as no Gemini calls are made during re-play. On Gemini’s free plan the actual cost is zero. So the cost shown is just a rough indication. (If you would like me to provide actual costs then please copy and supply the ‘Cost:’ and ‘Latency:’ lines from MODEL_MODE=replay uv pytest evaluation runs – and I will do this for you).
+
 8. Module 1: Built a chatbot used git and gemini api keys. 
 
     Module 2: In this module we implemented RAG and cosine similarity using chroma database.
@@ -77,4 +83,6 @@ Module 5: Claims follow a process – firstly awaiting management review (manage
     Module 4:I created the decide_claim() function (within claim_rules.py). This assesses 3 rules to determine if a claim should be accepted, declined and/or referred to a manager. It also logs which rules were assessed and if they were successful. The claim_decision.py file was supplied – this imports both the rules and details of any past claims made by an employee. These are then passed to my function.
 
     Module 5: I built four functions in links.py. sign() and make_token() create secure links. check_token() checks whether a link is valid or expired. record_decision() makes sure only the first decision is saved. The approvals.py file was already provided. It handles the secret key, stores link expiry times and displays the approval pages.
+
+    Module 6: Only the file evals/scenarios.yaml was modified to add 2 new receipt scenarios (receipt-normal and receipt-hidden-instruction) following the same format as existing scenarios. The evaluation tool, record files and CI process were provided. No record files were modified (nor removed) – so evaluations continue to use actual (recorded) responses for evaluation.
 
