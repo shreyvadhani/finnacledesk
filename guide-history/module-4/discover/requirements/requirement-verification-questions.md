@@ -10,7 +10,7 @@
 - C. Allow it to pass FIN-003 (it's within 30 days)
 - **D. Send to manager_review (future dates are suspicious) [RECOMMENDED]** — A future-dated expense is unusual and should be reviewed by a person, not auto-approved.
 
-[Answer]:
+[Answer]: A
 
 ### 2. When normalizing vendor names for duplicate detection, should we also remove punctuation (like "Café" vs "Cafe")?
 
@@ -20,7 +20,7 @@
 - C. Remove only common punctuation like dots and commas
 - D. Other (please describe)
 
-[Answer]:
+[Answer]: B
 
 ### 3. If the claim has an expense_date that is exactly 30 days before today, does it pass or fail FIN-003?
 
@@ -30,7 +30,7 @@
 - C. Send to manager_review
 - D. Other (please describe)
 
-[Answer]:
+[Answer]: A
 
 ### 4. For the "checked" field in each check result, how detailed should the comparison description be?
 
@@ -40,7 +40,7 @@
 - **C. A short phrase with the values (e.g., "Amount ₹2,600 against grade 3 limit ₹2,500") [RECOMMENDED]** — The test `test_each_check_says_what_was_compared` requires that check["checked"] is truthy and descriptive.
 - D. Other (please describe)
 
-[Answer]:
+[Answer]: C
 
 ### 5. When an expense_date arrives as a string "YYYY-MM-DD", should decide_claim() parse it or expect a date object?
 
@@ -50,7 +50,7 @@
 - C. Expect the caller to pass a date object
 - D. Other (please describe)
 
-[Answer]:
+[Answer]: B
 
 ### 6. If earlier_claims is empty (no previous claims), should the duplicate check still appear in the checks list?
 
@@ -60,7 +60,7 @@
 - C. Include it but mark it as "not applicable"
 - D. Other (please describe)
 
-[Answer]:
+[Answer]: A
 
 ## Assumptions
 
